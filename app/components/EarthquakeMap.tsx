@@ -52,10 +52,10 @@ export default function EarthquakeMap({
       >
         <ZoomControl position="topright" />
 
-          <TileLayer
-            attribution='&copy; OpenStreetMap contributors'
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+        <TileLayer
+          attribution="&copy; OpenStreetMap contributors"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
 
         {earthquakes.map((earthquake) => {
           const [longitude, latitude] = earthquake.coordinates;
@@ -76,15 +76,18 @@ export default function EarthquakeMap({
               <Popup>
                 <div className="earthquake-popup">
                   <strong>{earthquake.place}</strong>
+
                   <p>
                     Magnitude:{" "}
                     {earthquake.magnitude !== null
                       ? earthquake.magnitude.toFixed(1)
                       : "Unknown"}
                   </p>
+
                   <p>
                     {new Date(earthquake.time).toLocaleString()}
                   </p>
+
                   <a
                     href={earthquake.url}
                     target="_blank"
@@ -101,14 +104,17 @@ export default function EarthquakeMap({
 
       <div className="map-legend">
         <div className="map-legend-title">MAGNITUDE</div>
+
         <div className="map-legend-item">
           <span className="legend-dot minor" />
           <span>Minor</span>
         </div>
+
         <div className="map-legend-item">
           <span className="legend-dot moderate" />
           <span>Moderate</span>
         </div>
+
         <div className="map-legend-item">
           <span className="legend-dot strong" />
           <span>Strong</span>

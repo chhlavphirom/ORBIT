@@ -2483,3 +2483,369 @@ button.orbit-filter-button:hover {
   color: #60a5fa;
   transform: translateY(-1px);
 }
+
+/* ===== ORBIT CONSOLIDATED RESPONSIVE LAYOUT ===== */
+
+/* Desktop layout */
+.orbit-sidebar {
+  display: flex !important;
+  width: 250px !important;
+  min-width: 250px !important;
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  height: 100vh !important;
+}
+
+.orbit-main-layout {
+  margin-left: 250px !important;
+  width: calc(100% - 250px) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100vh !important;
+  overflow-x: hidden;
+}
+.orbit-mobile-nav {
+  display: none !important;
+}
+
+
+/* Tablet and narrow desktop */
+@media screen and (max-width: 850px) {
+  .orbit-sidebar {
+    width: 220px !important;
+    min-width: 220px !important;
+  }
+  .orbit-main-layout {
+    margin-left: 220px !important;
+    width: calc(100% - 220px) !important;
+  }
+  .dashboard-content {
+    padding: 24px 18px !important;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .primary-grid,
+  .secondary-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+
+/* Mobile: sidebar hidden, top header branding retained, bottom nav shown */
+@media screen and (max-width: 600px) {
+  .orbit-sidebar {
+    display: none !important;
+  }
+  .orbit-main-layout {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .orbit-app,
+  .main-content,
+  .dashboard-content {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .dashboard-content {
+    padding: 16px 12px !important;
+  }
+  .topbar {
+    padding: 0 12px !important;
+  }
+  .page-heading {
+    margin-bottom: 18px;
+  }
+  .page-heading h1 {
+    font-size: 24px;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .stat-card {
+    padding: 13px !important;
+    min-width: 0;
+  }
+  .stat-card h3 {
+    font-size: 22px;
+  }
+  .primary-grid,
+  .secondary-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .dashboard-card,
+  .orbit-map-container {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .orbit-map-container {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .table-head,
+  .table-row {
+    grid-template-columns: 1.5fr 0.65fr 0.55fr !important;
+  }
+  .table-head span:nth-child(2),
+  .table-row .event-type {
+    display: none !important;
+  }
+  .map-area {
+    height: 250px;
+  }
+  .orbit-global-map,
+  .global-map-page {
+    width: 100% !important;
+    padding: 12px !important;
+  }
+  .orbit-map-container {
+    height: 65vh;
+    min-height: 360px;
+  }
+  .orbit-map-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .orbit-map-legend {
+    gap: 12px;
+    padding: 12px;
+  }
+  .orbit-news-page {
+    padding: 16px !important;
+  }
+  .orbit-news-grid,
+  .orbit-news-overview {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .orbit-news-image-wrapper {
+    height: 210px;
+  }
+  .orbit-news-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .orbit-news-title h1 {
+    font-size: 21px;
+  }
+  .orbit-news-refresh {
+    align-self: flex-start;
+  }
+  .orbit-news-footer {
+    flex-direction: column;
+  }
+  .orbit-news-sort-section {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .orbit-news-sort-buttons {
+    flex-wrap: wrap;
+  }
+  .orbit-mobile-nav {
+    display: flex !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    min-height: 68px !important;
+    z-index: 99999 !important;
+    flex-direction: row !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    background: rgba(10, 15, 25, 0.97) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-top: 1px solid #1e293b !important;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  .orbit-mobile-nav-link {
+    display: flex !important;
+    flex: 1 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 8px 4px !important;
+    color: #8190a8 !important;
+    font-size: 11px !important;
+    text-decoration: none !important;
+  }
+  .orbit-mobile-nav-link.active {
+    color: #60a5fa !important;
+  }
+  .orbit-mobile-nav-link svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  /* Hide any logo inside the bottom nav; keep the single logo in the mobile header. */
+  .orbit-mobile-nav .orbit-mobile-logo,
+  .orbit-mobile-nav .mobile-brand,
+  .orbit-mobile-nav img {
+    display: none !important;
+  }
+  body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+
+/* Very small phones */
+@media screen and (max-width: 380px) {
+  .topbar-right {
+    gap: 8px;
+  }
+  .search-field {
+    width: 125px;
+  }
+  .orbit-news-title h1 {
+    font-size: 19px;
+  }
+  .stat-card h3 {
+    font-size: 20px;
+  }
+}
+
+/* ORBIT HEADER REFINEMENT */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.mobile-brand {
+  display: flex !important;
+  align-items: center;
+  margin-right: 16px;
+}
+
+.mobile-brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
+.mobile-brand > div {
+  display: none !important;
+}
+
+.desktop-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  width: 230px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.notification-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.top-user {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* MOBILE HEADER */
+@media (max-width: 600px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .breadcrumb {
+    flex: 1;
+  }
+
+  .mobile-brand {
+    margin-right: 0;
+  }
+
+  .mobile-brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .desktop-breadcrumb {
+    display: none !important;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .search-field {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+    border: none;
+  }
+
+  .search-field input,
+  .search-field kbd {
+    display: none !important;
+  }
+
+  .notification-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .top-user {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar-right {
+    gap: 5px;
+  }
+}

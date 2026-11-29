@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 import {
   Activity,
@@ -430,18 +431,42 @@ const clockInterval = window.setInterval(() => {
   return (
     <div className="orbit-app">
   <main className="main-content">
-        <header className="topbar">
-          <div className="breadcrumb"><span>Workspace</span><span>/</span><strong>Overview</strong></div>
-          <div className="topbar-right">
-            <div className="search-field">
-              <Search size={16} />
-              <input placeholder="Search ORBIT..." aria-label="Search ORBIT" />
-              <kbd>⌘ K</kbd>
-            </div>
-            <button className="notification-button" aria-label="Notifications"><Bell size={17} /><i /></button>
-            <div className="top-user">O</div>
-          </div>
-        </header>
+        
+<header className="topbar">
+  <div className="breadcrumb">
+    <div className="mobile-brand">
+      <Image
+        src="/orbit-logo.png"
+        alt="ORBIT"
+        width={36}
+        height={36}
+        priority
+      />
+    </div>
+
+    <div className="desktop-breadcrumb">
+      <span>Workspace</span>
+      <span>/</span>
+      <strong>Overview</strong>
+    </div>
+  </div>
+
+  <div className="topbar-right">
+    <div className="search-field">
+      <Search size={16} />
+      <input placeholder="Search ORBIT..." aria-label="Search ORBIT" />
+      <kbd>⌘ K</kbd>
+    </div>
+
+    <button className="notification-button" aria-label="Notifications">
+      <Bell size={18} />
+      <i />
+    </button>
+
+    <div className="top-user">O</div>
+  </div>
+</header>
+
 
         <div className="dashboard-content">
           <div className="page-heading">
